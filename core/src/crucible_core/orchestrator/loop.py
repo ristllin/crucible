@@ -7,7 +7,6 @@ management, convergence detection, event emission, and human interaction.
 from __future__ import annotations
 
 import logging
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -284,7 +283,10 @@ class AdversarialLoop:
                 "resolved": len(delta.resolved_findings),
                 "duration_seconds": summary.duration_seconds,
             },
-            message=f"Iteration {iteration_num} complete: {len(delta.new_findings)} new, {len(delta.resolved_findings)} resolved",
+            message=(
+                f"Iteration {iteration_num} complete: "
+                f"{len(delta.new_findings)} new, {len(delta.resolved_findings)} resolved"
+            ),
         )
 
         await self._emitter.emit(

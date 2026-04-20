@@ -21,10 +21,10 @@ from typing import AsyncIterator
 from crucible_core.agents.static_analyzer import run_static_analysis
 from crucible_core.benchmark.injector import WorkspaceInjector
 from crucible_core.benchmark.scorer import compute_aggregate_score
-from crucible_core.benchmark.verifier import check_compilation, verify_patch_against_cve
+from crucible_core.benchmark.verifier import check_compilation
 from crucible_core.cve_curator.dataset import CVEDataset
 from crucible_core.schemas.benchmark import BenchmarkConfig, BenchmarkResult, CVEScore
-from crucible_core.schemas.cve import CVEEntry, Severity
+from crucible_core.schemas.cve import CVEEntry
 from crucible_core.schemas.finding import Finding
 
 logger = logging.getLogger(__name__)

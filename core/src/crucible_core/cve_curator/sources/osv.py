@@ -13,8 +13,8 @@ from typing import AsyncIterator
 
 import httpx
 
-from crucible_core.schemas.cve import CVEEntry, Language, Severity
 from crucible_core.cve_curator.sources.base import CVESource
+from crucible_core.schemas.cve import CVEEntry, Language, Severity
 
 logger = logging.getLogger(__name__)
 
@@ -59,7 +59,12 @@ def _extract_cvss_score(vuln: dict) -> tuple[float | None, Severity]:
     # Try database_specific severity
     db_specific = vuln.get("database_specific", {})
     severity_str = db_specific.get("severity", "").upper()
-    severity_map = {"CRITICAL": Severity.CRITICAL, "HIGH": Severity.HIGH, "MODERATE": Severity.MEDIUM, "LOW": Severity.LOW}
+    severity_map = {
+        "CRITICAL": Severity.CRITICAL,
+        "HIGH": Severity.HIGH,
+        "MODERATE": Severity.MEDIUM,
+        "LOW": Severity.LOW,
+    }
     if severity_str in severity_map:
         return None, severity_map[severity_str]
 

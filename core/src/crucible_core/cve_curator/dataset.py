@@ -155,7 +155,6 @@ class CVEDataset:
 
     def _row_to_entry(self, row: dict) -> CVEEntry:
         """Convert a database row to a CVEEntry, loading code from disk if available."""
-        data = json.loads(row.get("data", "{}"))
         entry = CVEEntry(
             cve_id=row["cve_id"],
             cwe_ids=json.loads(row.get("cwe_ids", "[]")),
@@ -248,7 +247,13 @@ class CVEDataset:
                 rows = await cursor.fetchall()
                 return [self._row_to_entry(dict(row)) for row in rows]
 
-    async def count(self, *, severity: str | None = None, language: str | None = None, has_code: bool | None = None) -> int:
+    async def count(
+        self,
+        *,
+        severity: str | None = None,
+        language: str | None = None,
+        has_code: bool | None = None,
+    ) -> int:
         """Count CVE entries matching filters."""
         conditions: list[str] = []
         params: list[str | int] = []

@@ -13,8 +13,8 @@ from typing import AsyncIterator
 
 import httpx
 
-from crucible_core.schemas.cve import CVEEntry, Language, Severity
 from crucible_core.cve_curator.sources.base import CVESource
+from crucible_core.schemas.cve import CVEEntry, Language, Severity
 
 logger = logging.getLogger(__name__)
 

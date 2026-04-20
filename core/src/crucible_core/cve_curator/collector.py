@@ -5,12 +5,12 @@ from __future__ import annotations
 import logging
 from typing import AsyncIterator
 
-from crucible_core.schemas.cve import CVEEntry
-from crucible_core.cve_curator.sources.base import CVESource
-from crucible_core.cve_curator.sources.nvd import NVDSource
-from crucible_core.cve_curator.sources.github_advisories import GitHubAdvisoriesSource
-from crucible_core.cve_curator.sources.osv import OSVSource
 from crucible_core.cve_curator.extractor import extract_code_for_cve
+from crucible_core.cve_curator.sources.base import CVESource
+from crucible_core.cve_curator.sources.github_advisories import GitHubAdvisoriesSource
+from crucible_core.cve_curator.sources.nvd import NVDSource
+from crucible_core.cve_curator.sources.osv import OSVSource
+from crucible_core.schemas.cve import CVEEntry
 
 logger = logging.getLogger(__name__)
 

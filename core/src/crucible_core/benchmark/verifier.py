@@ -30,8 +30,8 @@ def compute_diff_similarity(ai_patch: str, known_fix: str) -> float:
     fix_lines = known_fix.strip().splitlines()
 
     # Filter to only + and - lines (actual changes, not context)
-    ai_changes = [l for l in ai_lines if l.startswith("+") or l.startswith("-")]
-    fix_changes = [l for l in fix_lines if l.startswith("+") or l.startswith("-")]
+    ai_changes = [ln for ln in ai_lines if ln.startswith("+") or ln.startswith("-")]
+    fix_changes = [ln for ln in fix_lines if ln.startswith("+") or ln.startswith("-")]
 
     if not ai_changes and not fix_changes:
         return 1.0

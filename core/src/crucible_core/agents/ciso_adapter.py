@@ -9,8 +9,6 @@ The CISO agent receives findings from the red team and proposes patches.
 
 from __future__ import annotations
 
-import asyncio
-import difflib
 import logging
 from pathlib import Path
 from typing import AsyncIterator

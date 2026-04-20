@@ -7,8 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from loguru import logger
-
-from routers import cves, health, runs, benchmarks, upload
+from routers import benchmarks, cves, health, runs, upload
 
 
 @asynccontextmanager

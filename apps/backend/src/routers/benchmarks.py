@@ -2,18 +2,16 @@
 
 from __future__ import annotations
 
-import asyncio
 import logging
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException
-from pydantic import BaseModel
-
 from crucible_core.benchmark.runner import BenchmarkRunner
 from crucible_core.cve_curator.dataset import CVEDataset
 from crucible_core.schemas.benchmark import BenchmarkConfig, BenchmarkResult, BenchmarkScore
+from fastapi import APIRouter, BackgroundTasks, HTTPException
+from pydantic import BaseModel
 
 logger = logging.getLogger(__name__)
 

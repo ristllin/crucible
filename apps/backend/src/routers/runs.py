@@ -2,23 +2,20 @@
 
 from __future__ import annotations
 
-import asyncio
-import json
 import logging
 import tempfile
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+from crucible_core.orchestrator.events import get_emitter
+from crucible_core.orchestrator.loop import AdversarialLoop
+from crucible_core.schemas.config import RunConfig
+from crucible_core.schemas.events import IterationSummary
+from crucible_core.schemas.finding import Finding
 from fastapi import APIRouter, BackgroundTasks, HTTPException
 from pydantic import BaseModel
 from sse_starlette.sse import EventSourceResponse
-
-from crucible_core.orchestrator.events import EventEmitter, get_emitter, remove_emitter
-from crucible_core.orchestrator.loop import AdversarialLoop
-from crucible_core.schemas.config import RunConfig
-from crucible_core.schemas.events import IterationSummary, LoopEvent
-from crucible_core.schemas.finding import Finding
 
 logger = logging.getLogger(__name__)
 
@@ -197,7 +194,7 @@ async def send_agent_message(run_id: str, agent: str, msg: AgentMessageRequest) 
         run = _runs.get(run_id)
         if not run:
             raise HTTPException(status_code=404, detail=f"Run {run_id} not found")
-        raise HTTPException(status_code=400, detail=f"Run is not active")
+        raise HTTPException(status_code=400, detail="Run is not active")
 
     loop.interaction.send_to_agent(agent, msg.message)
     return {"run_id": run_id, "agent": agent, "status": "message_queued"}

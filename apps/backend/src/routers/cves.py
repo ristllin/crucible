@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
-
 from crucible_core.cve_curator.collector import CVECollector
 from crucible_core.cve_curator.dataset import CVEDataset
 from crucible_core.schemas.cve import CVEEntry
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
 
 router = APIRouter(prefix="/cves", tags=["cves"])
 

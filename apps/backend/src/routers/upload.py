@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import shutil
-import tempfile
 import uuid
 from pathlib import Path
 
@@ -44,7 +43,8 @@ async def upload_code(file: UploadFile) -> dict:
             if total_size > MAX_UPLOAD_SIZE:
                 # Clean up and reject
                 shutil.rmtree(upload_path, ignore_errors=True)
-                raise HTTPException(status_code=413, detail=f"File too large. Max size: {MAX_UPLOAD_SIZE // 1024 // 1024}MB")
+                max_mb = MAX_UPLOAD_SIZE // 1024 // 1024
+                raise HTTPException(status_code=413, detail=f"File too large. Max size: {max_mb}MB")
             f.write(chunk)
 
     # Extract the archive

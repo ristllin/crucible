@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from crucible_core.schemas.cve import CVEEntry, VulnerableFile, PatchedFile
+from crucible_core.schemas.cve import CVEEntry, PatchedFile, VulnerableFile
 
 logger = logging.getLogger(__name__)
 
