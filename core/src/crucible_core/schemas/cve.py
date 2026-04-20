@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import datetime
 from enum import StrEnum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Severity(StrEnum):
@@ -76,8 +76,8 @@ class CVEEntry(BaseModel):
 
     source: str = Field(default="", description="Where this CVE was collected from (nvd, github, osv)")
 
-    class Config:
-        json_schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "cve_id": "CVE-2024-12345",
                 "cwe_ids": ["CWE-89"],
@@ -90,3 +90,4 @@ class CVEEntry(BaseModel):
                 "source": "nvd",
             }
         }
+    )
