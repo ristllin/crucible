@@ -1,0 +1,48 @@
+[project]
+requires-python = ">=3.13,<3.14"
+name = "crucible"
+version = "0.1.0"
+description = "Adversarial Security Hardening Framework"
+dependencies = [
+    "mypy>=1.18.2",
+    "ruff>=0.14.0",
+    "watchfiles>=1.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "invoke>=2.2.0",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "core",
+    "apps/worker",
+    "apps/backend",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "Q", "I", "T201"]
+ignore = ["E203"]
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff]
+line-length = 120
+
+[tool.mypy]
+disallow_untyped_defs = true
+show_error_codes = true
+no_implicit_optional = true
+warn_return_any = true
+warn_unused_ignores = true
+exclude = ["tests", "tasks.py"]
+mypy_path = "apps/backend/src:apps/worker/src:core/src/crucible_core"
+namespace_packages = true
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -1,0 +1,21 @@
+# Crucible — Local development stack
+#
+# Usage:
+#   docker compose up -d postgres
+#   uvx invoke backend
+#   uvx invoke frontend
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: crucible
+      POSTGRES_USER: crucible
+      POSTGRES_PASSWORD: crucible
+    volumes:
+      - pg_crucible_data:/var/lib/postgresql/data
+
+volumes:
+  pg_crucible_data:
