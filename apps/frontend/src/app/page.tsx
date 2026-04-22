@@ -2,7 +2,14 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { Shield, Database, AlertTriangle, CheckCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
+import {
+  Shield,
+  Database,
+  Play,
+  BarChart3,
+} from "lucide-react";
+import Link from "next/link";
 
 export default function DashboardPage() {
   const { data: stats } = useQuery({
@@ -15,10 +22,26 @@ export default function DashboardPage() {
     queryFn: () => api.health(),
   });
 
+  const { data: runs } = useQuery({
+    queryKey: ["runs"],
+    queryFn: () => api.runs.list(),
+  });
+
+  const { data: benchmarks } = useQuery({
+    queryKey: ["benchmarks"],
+    queryFn: () => api.benchmarks.list(),
+  });
+
+  const activeRuns = runs?.filter(
+    (r) =>
+      !["COMPLETE", "FAILED", "CANCELLED", "created"].includes(r.status)
+  );
+
   return (
     <div className="p-8">
       <h1 className="mb-8 text-2xl font-bold text-foreground">Dashboard</h1>
 
+      {/* Stats Grid */}
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           icon={<Shield className="h-5 w-5 text-accent" />}
@@ -28,29 +51,48 @@ export default function DashboardPage() {
         />
         <StatCard
           icon={<Database className="h-5 w-5 text-accent" />}
-          label="Total CVEs"
+          label="CVEs in Dataset"
           value={stats?.total ?? 0}
         />
         <StatCard
-          icon={<CheckCircle className="h-5 w-5 text-success" />}
-          label="With Code"
-          value={stats?.with_code ?? 0}
+          icon={<Play className="h-5 w-5 text-accent" />}
+          label="Active Runs"
+          value={activeRuns?.length ?? 0}
         />
         <StatCard
-          icon={<AlertTriangle className="h-5 w-5 text-warning" />}
-          label="Coverage"
-          value={
-            stats && stats.total > 0
-              ? `${Math.round((stats.with_code / stats.total) * 100)}%`
-              : "N/A"
-          }
+          icon={<BarChart3 className="h-5 w-5 text-accent" />}
+          label="Benchmarks"
+          value={benchmarks?.length ?? 0}
         />
       </div>
 
+      {/* Quick Actions */}
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <QuickAction
+          href="/runs/new/"
+          title="New Adversarial Run"
+          description="Start a red team vs CISO hardening loop"
+          icon={<Play className="h-6 w-6" />}
+        />
+        <QuickAction
+          href="/cves/"
+          title="Browse CVEs"
+          description="Explore the vulnerability dataset"
+          icon={<Database className="h-6 w-6" />}
+        />
+        <QuickAction
+          href="/benchmarks/"
+          title="Run Benchmark"
+          description="Test detection accuracy against CVEs"
+          icon={<BarChart3 className="h-6 w-6" />}
+        />
+      </div>
+
+      {/* Distribution Charts */}
       {stats && Object.keys(stats.by_severity).length > 0 && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <DistributionCard
-            title="By Severity"
+            title="CVEs by Severity"
             data={stats.by_severity}
             colorMap={{
               CRITICAL: "bg-severity-critical",
@@ -60,7 +102,7 @@ export default function DashboardPage() {
             }}
           />
           <DistributionCard
-            title="By Language"
+            title="CVEs by Language"
             data={stats.by_language}
           />
         </div>
@@ -103,6 +145,35 @@ function StatCard({
         {value}
       </div>
     </div>
+  );
+}
+
+function QuickAction({
+  href,
+  title,
+  description,
+  icon,
+}: {
+  href: string;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className="group flex items-center gap-4 rounded-lg border border-border bg-card p-4 transition-colors hover:border-accent/30 hover:bg-accent/5"
+    >
+      <div className="text-muted-foreground group-hover:text-accent">
+        {icon}
+      </div>
+      <div>
+        <h3 className="text-sm font-semibold text-card-foreground">
+          {title}
+        </h3>
+        <p className="text-xs text-muted-foreground">{description}</p>
+      </div>
+    </Link>
   );
 }
 
@@ -149,8 +220,4 @@ function DistributionCard({
       </div>
     </div>
   );
-}
-
-function cn(...classes: (string | undefined | false)[]) {
-  return classes.filter(Boolean).join(" ");
 }

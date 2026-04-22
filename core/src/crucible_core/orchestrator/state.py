@@ -34,6 +34,7 @@ _TRANSITIONS: dict[LoopPhase, set[LoopPhase]] = {
     },
     LoopPhase.CISO_ANALYZING: {
         LoopPhase.CISO_PATCHING,
+        LoopPhase.VERIFYING,  # when there's nothing to patch (no findings or auto_patch=False)
         LoopPhase.WAITING_FOR_HUMAN,
         LoopPhase.FAILED,
         LoopPhase.CANCELLED,
